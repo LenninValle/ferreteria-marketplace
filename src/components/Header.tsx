@@ -124,7 +124,7 @@ function UserDropdown() {
 
 export function Header() {
   const location = useLocation()
-  const { user, cart, logout, hasPermission } = useAppContext()
+  const { user, logout, hasPermission } = useAppContext()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
 
@@ -210,39 +210,12 @@ export function Header() {
               <MiniCart />
             </div>
 
-            {/* Carrito móvil y menú hamburguesa */}
-            <div className="flex lg:hidden items-center gap-3">
-              {/* Carrito móvil */}
-              <Link
-                to="/carrito"
-                className="relative text-gray-700 hover:text-blue-600"
-                data-cart-icon
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-                {cart && cart.length > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                    {cart.length}
-                  </span>
-                )}
-              </Link>
 
-              {/* Botón menú hamburguesa */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 rounded-lg hover:bg-gray-100"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
+
+            {/* Buscador en móvil - Al lado del logo */}
+            <div className="flex-1 lg:hidden mx-2">
+              <PredictiveSearchBar />
             </div>
-          </div>
-
-          {/* Buscador en móvil - Debajo del header principal */}
-          <div className="lg:hidden mt-3">
-            <PredictiveSearchBar />
           </div>
         </div>
       </div>
@@ -310,13 +283,15 @@ export function Header() {
                 </button>
               </>
             ) : (
-              <Link
-                to="/login"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium text-center"
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false)
+                  setIsAuthModalOpen(true)
+                }}
+                className="block w-full px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium text-center"
               >
                 Iniciar Sesión
-              </Link>
+              </button>
             )}
           </div>
         </div>
