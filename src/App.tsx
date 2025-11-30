@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useState, useEffect, ReactNode } from 'react'
 import Home from './pages/Home'
 import Branches from './pages/Branches'
-import AuthPage from './pages/AuthPage'
 import CartPage from './pages/CartPage'
 import CheckoutWizard from './pages/CheckoutWizard'
 import AdminDashboard from './pages/AdminDashboard'
@@ -105,7 +104,6 @@ export default function App() {
     const location = useLocation()
     useBranchQR()
 
-    const isAuthPage = location.pathname === '/login'
     const isAdminPage = location.pathname.startsWith('/admin')
     const isBranchesPage = location.pathname === '/sucursales'
 
@@ -119,7 +117,7 @@ export default function App() {
 
             {/* Category Nav - Se muestra en páginas de navegación general */}
             {/* ❌ OCULTO en: login, admin, account, checkout y SUCURSALES */}
-            {!isAuthPage &&
+            {
                 !isAdminPage &&
                 !isBranchesPage &&
                 location.pathname !== '/account' &&
@@ -131,14 +129,13 @@ export default function App() {
 
             <CartSyncBanner />
 
-            <main className={isAuthPage ? '' : 'bg-gray-50 pb-20 md:pb-0'}>
-                <div className={isAuthPage ? '' : 'max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8'}>
+            <main className='bg-gray-50 pb-20 md:pb-0'>
+                <div className='max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8'>
                     <Routes>
                         {/* Rutas Públicas */}
                         <Route path="/" element={<Home />} />
                         <Route path="/sucursales" element={<Branches />} />
                         <Route path="/unete-como-ferreteria" element={<VendorLanding />} />
-                        <Route path="/login" element={<AuthPage />} />
                         <Route path="/carrito" element={<CartPage />} />
                         <Route path="/productos" element={<Products />} />
                         <Route path="/producto/:id" element={<ProductDetail />} />

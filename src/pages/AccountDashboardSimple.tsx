@@ -14,6 +14,9 @@ export default function AccountDashboardSimple() {
 
   // Determinar sección activa desde la URL
   const getCurrentSection = (): MenuSection => {
+    const searchParams = new URLSearchParams(location.search)
+    const tab = searchParams.get('tab')
+    if (tab === 'orders' || tab === 'pedidos') return 'pedidos'
     if (location.pathname.includes('pedidos')) return 'pedidos'
     return 'cuenta'
   }
@@ -96,8 +99,8 @@ export default function AccountDashboardSimple() {
                   <button
                     onClick={() => setActiveSection('cuenta')}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors text-left ${activeSection === 'cuenta'
-                        ? 'bg-blue-50 text-blue-600 font-semibold'
-                        : 'text-gray-700 hover:bg-gray-50'
+                      ? 'bg-blue-50 text-blue-600 font-semibold'
+                      : 'text-gray-700 hover:bg-gray-50'
                       }`}
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,8 +113,8 @@ export default function AccountDashboardSimple() {
                   <button
                     onClick={() => setActiveSection('pedidos')}
                     className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-lg transition-colors text-left ${activeSection === 'pedidos'
-                        ? 'bg-blue-50 text-blue-600 font-semibold'
-                        : 'text-gray-700 hover:bg-gray-50'
+                      ? 'bg-blue-50 text-blue-600 font-semibold'
+                      : 'text-gray-700 hover:bg-gray-50'
                       }`}
                   >
                     <div className="flex items-center gap-3">
@@ -276,8 +279,8 @@ export default function AccountDashboardSimple() {
                     <button
                       onClick={() => handleStatusFilter('pending')}
                       className={`flex flex-col items-center p-4 rounded-lg bg-white border-2 transition-all ${statusFilter === 'pending'
-                          ? 'border-yellow-500 bg-yellow-50 shadow-md'
-                          : 'border-gray-200 hover:border-yellow-500'
+                        ? 'border-yellow-500 bg-yellow-50 shadow-md'
+                        : 'border-gray-200 hover:border-yellow-500'
                         }`}
                     >
                       <div className="relative mb-2">
@@ -297,8 +300,8 @@ export default function AccountDashboardSimple() {
                     <button
                       onClick={() => handleStatusFilter('processing')}
                       className={`flex flex-col items-center p-4 rounded-lg bg-white border-2 transition-all ${statusFilter === 'processing'
-                          ? 'border-purple-500 bg-purple-50 shadow-md'
-                          : 'border-gray-200 hover:border-purple-500'
+                        ? 'border-purple-500 bg-purple-50 shadow-md'
+                        : 'border-gray-200 hover:border-purple-500'
                         }`}
                     >
                       <div className="relative mb-2">
@@ -318,8 +321,8 @@ export default function AccountDashboardSimple() {
                     <button
                       onClick={() => handleStatusFilter('confirmed')}
                       className={`flex flex-col items-center p-4 rounded-lg bg-white border-2 transition-all ${statusFilter === 'confirmed'
-                          ? 'border-blue-500 bg-blue-50 shadow-md'
-                          : 'border-gray-200 hover:border-blue-500'
+                        ? 'border-blue-500 bg-blue-50 shadow-md'
+                        : 'border-gray-200 hover:border-blue-500'
                         }`}
                     >
                       <div className="relative mb-2">
@@ -334,8 +337,8 @@ export default function AccountDashboardSimple() {
                     <button
                       onClick={() => handleStatusFilter('completed')}
                       className={`flex flex-col items-center p-4 rounded-lg bg-white border-2 transition-all ${statusFilter === 'completed'
-                          ? 'border-green-500 bg-green-50 shadow-md'
-                          : 'border-gray-200 hover:border-green-500'
+                        ? 'border-green-500 bg-green-50 shadow-md'
+                        : 'border-gray-200 hover:border-green-500'
                         }`}
                     >
                       <div className="relative mb-2">
