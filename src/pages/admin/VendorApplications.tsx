@@ -1,6 +1,7 @@
 // src/pages/admin/VendorApplications.tsx
-import { useState, useEffect } from 'react'
-import { CheckCircle, XCircle, Clock, Eye, Store, Mail, Phone, MapPin, Calendar, TrendingUp, Users, FileText } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { CheckCircle, XCircle, Clock, Eye, Store, Mail, Phone, MapPin, Calendar, TrendingUp, FileText, ArrowLeft } from 'lucide-react'
 import useVendorApplications from '../../hooks/useVendorApplications'
 import { useToast } from '../../contexts/ToastContext'
 import { VendorApplication } from '../../types'
@@ -109,6 +110,15 @@ export default function VendorApplications() {
 
     return (
         <div className="max-w-7xl mx-auto">
+            {/* Botón de regreso */}
+            <Link
+                to="/admin"
+                className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-6 font-medium transition-colors"
+            >
+                <ArrowLeft className="w-5 h-5" />
+                Volver al Dashboard
+            </Link>
+
             <div className="mb-8">
                 <h1 className="text-3xl font-bold text-gray-900 mb-2">Solicitudes de Ferreterías</h1>
                 <p className="text-gray-600">Gestiona las solicitudes de nuevas ferreterías para unirse al marketplace</p>
@@ -120,8 +130,8 @@ export default function VendorApplications() {
                     <button
                         onClick={() => setFilterStatus('all')}
                         className={`px-4 py-2 rounded-lg font-medium transition-colors ${filterStatus === 'all'
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                             }`}
                     >
                         Todas ({applications.length})
@@ -129,8 +139,8 @@ export default function VendorApplications() {
                     <button
                         onClick={() => setFilterStatus('pending')}
                         className={`px-4 py-2 rounded-lg font-medium transition-colors ${filterStatus === 'pending'
-                                ? 'bg-yellow-600 text-white'
-                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            ? 'bg-yellow-600 text-white'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                             }`}
                     >
                         Pendientes ({applications.filter(a => a.status === 'pending').length})
@@ -138,8 +148,8 @@ export default function VendorApplications() {
                     <button
                         onClick={() => setFilterStatus('approved')}
                         className={`px-4 py-2 rounded-lg font-medium transition-colors ${filterStatus === 'approved'
-                                ? 'bg-green-600 text-white'
-                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            ? 'bg-green-600 text-white'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                             }`}
                     >
                         Aprobadas ({applications.filter(a => a.status === 'approved').length})
@@ -147,8 +157,8 @@ export default function VendorApplications() {
                     <button
                         onClick={() => setFilterStatus('rejected')}
                         className={`px-4 py-2 rounded-lg font-medium transition-colors ${filterStatus === 'rejected'
-                                ? 'bg-red-600 text-white'
-                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            ? 'bg-red-600 text-white'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                             }`}
                     >
                         Rechazadas ({applications.filter(a => a.status === 'rejected').length})

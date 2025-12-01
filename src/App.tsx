@@ -27,6 +27,7 @@ import { CategoryNav } from './components/CategoryNav'
 import { Header } from './components/Header'
 import VendorLanding from './pages/VendorLanding'
 import VendorApplications from './pages/admin/VendorApplications'
+import ResetPassword from './pages/ResetPassword'
 
 // Componente de ruta protegida
 function ProtectedRoute({ children }: { children: ReactNode }) {
@@ -136,6 +137,7 @@ export default function App() {
                         <Route path="/" element={<Home />} />
                         <Route path="/sucursales" element={<Branches />} />
                         <Route path="/unete-como-ferreteria" element={<VendorLanding />} />
+                        <Route path="/reset-password" element={<ResetPassword />} />
                         <Route path="/carrito" element={<CartPage />} />
                         <Route path="/productos" element={<Products />} />
                         <Route path="/producto/:id" element={<ProductDetail />} />
