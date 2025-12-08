@@ -3,6 +3,7 @@ import { Search, Plus, Edit, Trash2, X, Upload, Download, FileUp, ChevronDown, C
 import { uploadProductImage, deleteProductImage } from '../lib/supabase-storage';
 import useProductManagement from '../hooks/useProductManagement';
 import { useAppContext } from '../contexts/AppContext';
+import { Product } from '../types';
 import * as XLSX from 'xlsx';
 
 // 🆕 Mejora 5: Interfaces para stock
@@ -30,8 +31,8 @@ const ProductManagement = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showForm, setShowForm] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<any>(null);
-  const [deleteConfirm, setDeleteConfirm] = useState<any>(null);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [deleteConfirm, setDeleteConfirm] = useState<Product | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
 
@@ -255,7 +256,7 @@ const ProductManagement = () => {
 
         const categoryExists = categories.find(c =>
           c.name.toLowerCase() === row['Categoría'].toLowerCase() ||
-          c.slug.toLowerCase() === row['Categoría'].toLowerCase()
+          (c.slug && c.slug.toLowerCase() === row['Categoría'].toLowerCase())
         );
 
         if (!categoryExists) {

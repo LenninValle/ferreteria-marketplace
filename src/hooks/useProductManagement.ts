@@ -2,24 +2,7 @@
 import { useState, useEffect } from 'react'
 import useProductCRUD from './useProductCRUD' // ✅ Sin llaves
 import { useAppContext } from '../contexts/AppContext'
-
-interface Product {
-  id: string
-  name: string
-  description: string
-  price: number
-  stock?: number
-  category: string
-  subcategory_id?: string  // ← AGREGADO
-  image_url?: string
-  created_at?: string
-}
-
-interface Category {
-  id: string
-  name: string
-  slug: string
-}
+import { Product, Category } from '../types'
 
 export default function useProductManagement() {
   const { supabase } = useAppContext()
@@ -56,7 +39,7 @@ export default function useProductManagement() {
         .order('display_order')
 
       if (error) throw error
-      
+
       const cats = (data || []).map(cat => ({
         id: cat.id,
         name: cat.name,
@@ -123,7 +106,7 @@ export default function useProductManagement() {
 
       await loadProducts() // Recargar lista
       return { success: true, data: newProduct }
-      
+
     } catch (error: any) {
       console.error('Error:', error)
       return { success: false, error: error.message }
@@ -155,7 +138,7 @@ export default function useProductManagement() {
 
       await loadProducts() // Recargar lista
       return { success: true, data }
-      
+
     } catch (error: any) {
       console.error('Error:', error)
       return { success: false, error: error.message }
@@ -165,7 +148,7 @@ export default function useProductManagement() {
   // Eliminar producto
   const deleteProduct = async (id: string) => {
     const result = await crud.deleteProduct(id)
-    
+
     if (result.success) {
       await loadProducts() // Recargar lista
     }

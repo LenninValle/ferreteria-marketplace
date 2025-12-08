@@ -39,6 +39,7 @@ export interface Product {
   subcategory_id?: string
   sku?: string
   images?: string[]
+  image_url?: string
   availableQty: number
   created_at?: string
   updated_at?: string
