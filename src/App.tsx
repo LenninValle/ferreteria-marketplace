@@ -107,6 +107,7 @@ export default function App() {
 
     const isAdminPage = location.pathname.startsWith('/admin')
     const isBranchesPage = location.pathname === '/sucursales'
+    const isVendorLandingPage = location.pathname === '/unete-como-ferreteria'
 
     return (
         <>
@@ -117,12 +118,14 @@ export default function App() {
             <Header />
 
             {/* Category Nav - Se muestra en páginas de navegación general */}
-            {/* ❌ OCULTO en: login, admin, account, checkout y SUCURSALES */}
+            {/* ❌ OCULTO en: login, admin, account, checkout, SUCURSALES y VENDOR LANDING */}
             {
                 !isAdminPage &&
                 !isBranchesPage &&
+                !isVendorLandingPage &&
                 location.pathname !== '/account' &&
-                location.pathname !== '/checkout' && (
+                location.pathname !== '/checkout' &&
+                location.pathname !== '/reset-password' && (
                     <div className="sticky top-[73px] z-40 bg-white shadow-sm">
                         <CategoryNav />
                     </div>
