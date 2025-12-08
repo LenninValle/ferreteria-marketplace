@@ -20,16 +20,16 @@ interface SearchSuggestion {
 
 export function PredictiveSearchBar() {
   const { supabase, selectedBranch, addToCart } = useAppContext()
-  const { success: showSuccess, error: showError } = useToast()
+  const { error: showError } = useToast()
   const navigate = useNavigate()
-  
+
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState(-1)
   const [recentSearches, setRecentSearches] = useState<string[]>([])
-  
+
   const searchRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const debouncedQuery = useDebounce(query, 300)
@@ -66,7 +66,7 @@ export function PredictiveSearchBar() {
     if (!searchQuery.trim()) {
       // Mostrar búsquedas recientes y populares
       const suggestions: SearchSuggestion[] = []
-      
+
       // Búsquedas recientes
       if (recentSearches.length > 0) {
         recentSearches.slice(0, 3).forEach((search, index) => {
@@ -185,7 +185,7 @@ export function PredictiveSearchBar() {
   // Manejar selección de sugerencia
   const handleSuggestionClick = (suggestion: SearchSuggestion) => {
     setIsOpen(false)
-    
+
     switch (suggestion.type) {
       case 'product':
         navigate(`/producto/${suggestion.id}`)
@@ -218,7 +218,7 @@ export function PredictiveSearchBar() {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      setSelectedIndex(prev => 
+      setSelectedIndex(prev =>
         prev < suggestions.length - 1 ? prev + 1 : prev
       )
     } else if (e.key === 'ArrowUp') {
@@ -287,21 +287,21 @@ export function PredictiveSearchBar() {
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder={selectedBranch 
-            ? `Buscar en ${selectedBranch.name}...` 
+          placeholder={selectedBranch
+            ? `Buscar en ${selectedBranch.name}...`
             : "Buscar productos..."}
           className="w-full pl-10 pr-10 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm"
         />
-        
-        <svg 
+
+        <svg
           className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
-          fill="none" 
-          stroke="currentColor" 
+          fill="none"
+          stroke="currentColor"
           viewBox="0 0 24 24"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        
+
         {query && (
           <button
             onClick={clearSearch}
@@ -330,20 +330,19 @@ export function PredictiveSearchBar() {
                   <div className="px-3 py-2 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
                     Productos
                   </div>
-                  {suggestions.filter(s => s.type === 'product').map((suggestion, index) => {
+                  {suggestions.filter(s => s.type === 'product').map((suggestion) => {
                     const globalIndex = suggestions.indexOf(suggestion)
                     return (
                       <div
                         key={suggestion.id}
-                        className={`flex items-center justify-between px-3 py-2 hover:bg-gray-50 cursor-pointer ${
-                          selectedIndex === globalIndex ? 'bg-gray-50' : ''
-                        }`}
+                        className={`flex items-center justify-between px-3 py-2 hover:bg-gray-50 cursor-pointer ${selectedIndex === globalIndex ? 'bg-gray-50' : ''
+                          }`}
                         onClick={() => handleSuggestionClick(suggestion)}
                       >
                         <div className="flex items-center gap-3 flex-1">
                           {suggestion.image ? (
-                            <img 
-                              src={suggestion.image} 
+                            <img
+                              src={suggestion.image}
                               alt={suggestion.text}
                               className="w-10 h-10 object-cover rounded"
                             />
@@ -354,12 +353,12 @@ export function PredictiveSearchBar() {
                               </svg>
                             </div>
                           )}
-                          
+
                           <div className="flex-1 min-w-0">
-                            <div 
+                            <div
                               className="font-medium text-gray-900 truncate"
-                              dangerouslySetInnerHTML={{ 
-                                __html: highlightMatch(suggestion.text, query) 
+                              dangerouslySetInnerHTML={{
+                                __html: highlightMatch(suggestion.text, query)
                               }}
                             />
                             <div className="text-xs text-gray-500">
@@ -367,25 +366,24 @@ export function PredictiveSearchBar() {
                             </div>
                           </div>
                         </div>
-                        
+
                         <div className="flex items-center gap-2">
                           {suggestion.price && (
                             <span className="text-sm font-semibold text-gray-900">
                               S/ {suggestion.price.toFixed(2)}
                             </span>
                           )}
-                          
+
                           {selectedBranch && suggestion.stock !== undefined && (
                             <button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 handleQuickAdd(suggestion)
                               }}
-                              className={`p-1.5 rounded transition-colors ${
-                                suggestion.stock > 0
-                                  ? 'bg-blue-100 text-blue-600 hover:bg-blue-200'
-                                  : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                              }`}
+                              className={`p-1.5 rounded transition-colors ${suggestion.stock > 0
+                                ? 'bg-blue-100 text-blue-600 hover:bg-blue-200'
+                                : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                                }`}
                               disabled={suggestion.stock === 0}
                             >
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -411,9 +409,8 @@ export function PredictiveSearchBar() {
                     return (
                       <div
                         key={suggestion.id}
-                        className={`px-3 py-2 hover:bg-gray-50 cursor-pointer flex items-center justify-between ${
-                          selectedIndex === globalIndex ? 'bg-gray-50' : ''
-                        }`}
+                        className={`px-3 py-2 hover:bg-gray-50 cursor-pointer flex items-center justify-between ${selectedIndex === globalIndex ? 'bg-gray-50' : ''
+                          }`}
                         onClick={() => handleSuggestionClick(suggestion)}
                       >
                         <div className="flex items-center gap-2">
@@ -444,9 +441,8 @@ export function PredictiveSearchBar() {
                         return (
                           <div
                             key={suggestion.id}
-                            className={`px-3 py-2 hover:bg-gray-50 cursor-pointer flex items-center gap-2 ${
-                              selectedIndex === globalIndex ? 'bg-gray-50' : ''
-                            }`}
+                            className={`px-3 py-2 hover:bg-gray-50 cursor-pointer flex items-center gap-2 ${selectedIndex === globalIndex ? 'bg-gray-50' : ''
+                              }`}
                             onClick={() => handleSuggestionClick(suggestion)}
                           >
                             <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -469,9 +465,8 @@ export function PredictiveSearchBar() {
                         return (
                           <div
                             key={suggestion.id}
-                            className={`px-3 py-2 hover:bg-gray-50 cursor-pointer flex items-center gap-2 ${
-                              selectedIndex === globalIndex ? 'bg-gray-50' : ''
-                            }`}
+                            className={`px-3 py-2 hover:bg-gray-50 cursor-pointer flex items-center gap-2 ${selectedIndex === globalIndex ? 'bg-gray-50' : ''
+                              }`}
                             onClick={() => handleSuggestionClick(suggestion)}
                           >
                             <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

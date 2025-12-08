@@ -1,5 +1,4 @@
 // src/components/AdminSidebar.tsx - SIDEBAR PROFESIONAL PARA ADMIN 🎨
-import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 
 interface MenuItem {

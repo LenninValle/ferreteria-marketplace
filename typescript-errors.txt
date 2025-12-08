@@ -1,0 +1,9 @@
+﻿src/components/AdminSidebar.tsx(2,1): error TS6133: 'useState' is declared but its value is never read.
+src/components/PredictiveSearchBar.tsx(23,20): error TS6133: 'showSuccess' is declared but its value is never read.
+src/components/PredictiveSearchBar.tsx(333,83): error TS6133: 'index' is declared but its value is never read.
+src/components/ProductManagement.tsx(164,16): error TS2339: Property 'sku' does not exist on type 'Product'.
+src/components/ProductManagement.tsx(164,31): error TS2339: Property 'sku' does not exist on type 'Product'.
+src/components/ProductManagement.tsx(198,26): error TS2339: Property 'sku' does not exist on type 'Product'.
+src/components/ProductManagement.tsx(206,33): error TS2339: Property 'images' does not exist on type 'Product'.
+src/components/ProductManagement.tsx(206,51): error TS2339: Property 'images' does not exist on type 'Product'.
+src/components/ProductManagement.tsx(206,79): error TS2339: Property 'images' does not exist on type 'Product'.
